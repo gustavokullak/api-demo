@@ -10,7 +10,7 @@ concurrency:
 
 jobs:
   ci-central:
-    uses: TU_USUARIO/ci-central/.github/workflows/ci-node.yml@main
+    uses: gustavokullak/ci-central/.github/workflows/ci-node.yml@main
     with:
       image-name: api-demo
       node-version: '20'
