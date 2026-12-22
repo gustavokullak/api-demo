@@ -2,20 +2,25 @@ name: CI Microservicio
 
 on:
   push:
-    branches: [ main ]
-
-permissions:
-  contents: read
-  packages: write
-
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+    branches: [main]
 
 jobs:
-  ci-central:
+  build:
     uses: gustavokullak/ci-central/.github/workflows/ci-node.yml@main
     with:
       image-name: api-demo
       node-version: '20'
-    secrets: inherit
+    permissions:
+      contents: read
+      packages: write
+
+  despliegue-simulado:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Simular despliegue a producción
+        shell: bash
+        run: |
+          echo "Desplegando ghcr.io/gustavokullak/api-demo:${{ needs.build.outputs.image-tag }} en production"
+          echo "Despliegue simulado completado con aprobación manual."
