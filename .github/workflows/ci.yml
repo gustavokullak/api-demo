@@ -1,0 +1,17 @@
+name: CI Microservicio
+
+on:
+  push:
+    branches: [ main ]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci-central:
+    uses: TU_USUARIO/ci-central/.github/workflows/ci-node.yml@main
+    with:
+      image-name: api-demo
+      node-version: '20'
+    secrets: inherit
